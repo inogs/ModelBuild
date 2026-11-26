@@ -3,7 +3,7 @@
 # is_chain_compilation and the other functions shared with the builder
 source "$(dirname "${BASH_SOURCE[0]}")/chain_utils.sh"
 
- OGSTM_RELEASE=release-4.7
+ OGSTM_BRANCH=36-windspeed-from-optics
  BFM_RELEASE=ogs_release-5.5.0
  VAR3D_RELEASE=release-4.2
  OASIM_RELEASE=release-1.1
@@ -29,7 +29,7 @@ git checkout -b $BFM_RELEASE $BFM_RELEASE
 cd $DOWNLOAD_TARGET
 git clone git@github.com:inogs/ogstm.git
 cd ogstm
-git checkout -b $OGSTM_RELEASE $OGSTM_RELEASE
+git switch $OGSTM_BRANCH
 
 cd $DOWNLOAD_TARGET
 git clone git@github.com:BIOPTIMOD/Forward_Adjoint.git
