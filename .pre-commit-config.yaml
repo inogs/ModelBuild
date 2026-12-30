@@ -1,0 +1,35 @@
+# Checks run before each commit. To enable them in a clone of this repository:
+#   pre-commit install
+# To run them on all the files:
+#   pre-commit run --all-files
+# The same checks are run by GitHub on each push and pull request
+# (.github/workflows/pre-commit.yml).
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-merge-conflict
+      - id: check-added-large-files
+      - id: check-yaml
+      - id: check-executables-have-shebangs
+      - id: check-shebang-scripts-are-executable
+
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.12.0.1
+    hooks:
+      - id: shellcheck
+        args: [--shell=bash, --severity=warning]
+        # Also the files sourced by the scripts, which have no .sh extension
+        files: '(\.sh|^builder_config\.inc|^machines/.*)$'
+        types: [file]
+
+  - repo: https://github.com/scop/pre-commit-shfmt
+    rev: v3.15.0-1
+    hooks:
+      - id: shfmt
+        # The style (tabs, indented cases) is read from .editorconfig
+        # Also the files sourced by the scripts, which have no .sh extension
+        files: '(\.sh|^builder_config\.inc|^machines/.*)$'
+        types: [file]
