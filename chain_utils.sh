@@ -1,5 +1,3 @@
-#! /bin/bash
-
 #      chain_utils.sh
 
 #      Functions shared by downloader_ogstm_bfm.sh and builder_ogstm_bfm.sh,

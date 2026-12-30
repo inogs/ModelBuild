@@ -1,0 +1,21 @@
+# machines/ubuntu26
+# Environment for the build on Ubuntu 26.04, with GNU compilers, OpenMPI and
+# the libraries from the Ubuntu packages (to be used with OGSTM_COMPILER=gfortran)
+# This is compatible with the Ubuntu standard packages installed with `apt install`
+# Packages: gfortran openmpi-bin libopenmpi-dev libnetcdf-dev libnetcdff-dev
+#           libpnetcdf-dev petsc-dev cmake
+
+LIBDIR=/usr/lib/x86_64-linux-gnu
+
+export NETCDF_INC=/usr/include                       # netcdf.h
+export NETCDF_LIB=$LIBDIR
+
+export NETCDFF_INC=/usr/include                      # netcdf.mod
+export NETCDFF_LIB=$LIBDIR
+
+export PNETCDF_INC=$LIBDIR/fortran/gfortran-mod-16   # pnetcdf.mod
+export PNETCDF_LIB=$LIBDIR
+
+export PETSC_DIR=$(readlink -f /usr/lib/petsc)       # default PETSc of Debian/Ubuntu
+export PETSC_INC=$PETSC_DIR/include
+export PETSC_LIB=$LIBDIR                             # libpetsc.so
