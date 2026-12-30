@@ -182,7 +182,7 @@ repository. Its four sections set:
 |---|---|---|
 | 1. Compiler | `OGSTM_ARCH`, `OGSTM_OS`, `OGSTM_COMPILER`, `DEBUG` | Choose the compiler (`gfortran` or `intel`) and production (`DEBUG=`) or debug (`DEBUG=.dbg`) flags |
 | 2. OpenMP | `OPENMP_FLAG` | `-fopenmp` to enable OpenMP in BFM, Forward_Adjoint and 3DVar; empty (the default) to disable it |
-| 3. Environment | `MODULEFILE` | The environment file that loads the modules and/or sets the paths of the libraries (see [Compilers and libraries](#compilers-and-libraries)); only one line must be active |
+| 3. Environment | `MODULEFILE` | The environment file that loads the modules and/or sets the paths of the libraries (see [Compilers and libraries](#compilers-and-libraries)); only one `export MODULEFILE=` line must be active; the chosen file is sourced at the end of the section |
 | 4. 3DVar | `OCEANVAR`, `DEBUG_OCEANVAR` | `OCEANVAR=true` builds 3DVar and links ogstm with the data assimilation (and with PETSc and PnetCDF); `DEBUG_OCEANVAR` is the `DEBUG` of 3DVar |
 
 The default configuration is the one for the CINECA G100 cluster, with the
@@ -194,8 +194,8 @@ Intel compilers. For example, on Ubuntu 26.04 with the GNU compilers:
 OGSTM_COMPILER=gfortran
 
 # Section 3
-# export MODULEFILE=$PWD/ogstm/compilers/machine_modules/g100.intel; source $MODULEFILE
-export MODULEFILE=$(modelbuild_dir)/machines/ubuntu26; source $MODULEFILE
+# export MODULEFILE=$PWD/ogstm/compilers/machine_modules/g100.intel
+export MODULEFILE=$(modelbuild_dir)/machines/ubuntu26
 ```
 
 The compiler flags of BFM, Forward_Adjoint and 3DVar are in the files

@@ -7,16 +7,16 @@
 
 LIBDIR=/usr/lib/x86_64-linux-gnu
 
-export NETCDF_INC=/usr/include                       # netcdf.h
+export NETCDF_INC=/usr/include # netcdf.h
 export NETCDF_LIB=$LIBDIR
 
-export NETCDFF_INC=/usr/include                      # netcdf.mod
+export NETCDFF_INC=/usr/include # netcdf.mod
 export NETCDFF_LIB=$LIBDIR
 
-export PNETCDF_INC=$LIBDIR/fortran/gfortran-mod-16   # pnetcdf.mod
+export PNETCDF_INC=$LIBDIR/fortran/gfortran-mod-16 # pnetcdf.mod
 export PNETCDF_LIB=$LIBDIR
 
-PETSC_DIR=$(readlink -f /usr/lib/petsc)              # default PETSc of Debian/Ubuntu
+PETSC_DIR=$(readlink -f /usr/lib/petsc) # default PETSc of Debian/Ubuntu
 export PETSC_DIR
 export PETSC_INC=$PETSC_DIR/include
-export PETSC_LIB=$LIBDIR                             # libpetsc.so
+export PETSC_LIB=$LIBDIR # libpetsc.so

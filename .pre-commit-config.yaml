@@ -24,3 +24,12 @@ repos:
         # Also the files sourced by the scripts, which have no .sh extension
         files: '(\.sh|^builder_config\.inc|^machines/.*)$'
         types: [file]
+
+  - repo: https://github.com/scop/pre-commit-shfmt
+    rev: v3.15.0-1
+    hooks:
+      - id: shfmt
+        # The style (tabs, indented cases) is read from .editorconfig
+        # Also the files sourced by the scripts, which have no .sh extension
+        files: '(\.sh|^builder_config\.inc|^machines/.*)$'
+        types: [file]

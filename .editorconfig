@@ -1,0 +1,21 @@
+# Style of the files of this repository, used by the editors, by GitHub and by
+# shfmt (run as a pre-commit hook, see .pre-commit-config.yaml)
+root = true
+
+[*]
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.sh]
+indent_style = tab
+tab_width = 4
+# shfmt -ci: indents the cases of a case statement
+switch_case_indent = true
+
+# Files sourced by the scripts, without the .sh extension
+[{builder_config.inc,machines/*}]
+indent_style = tab
+tab_width = 4
+switch_case_indent = true
+shell_variant = bash
