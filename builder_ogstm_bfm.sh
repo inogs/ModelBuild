@@ -113,7 +113,9 @@ if [ ! -f "$inc_file" ] ; then
       echo "       (values set in $(modelbuild_dir)/builder_config.inc)" >&2
    fi
    echo "       Compiler files available in $VAR3D_DIR:" >&2
-   ls -1 "$VAR3D_DIR"/*.inc 2>/dev/null | grep -v '/compiler\.inc$' | sed 's|.*/|         |' >&2
+   for f in "$VAR3D_DIR"/*.inc ; do
+      [ -e "$f" ] && [ "${f##*/}" != compiler.inc ] && echo "         ${f##*/}" >&2
+   done
    exit 1
 fi
 
@@ -242,7 +244,9 @@ if [ ! -f "$inc_file" ] ; then
       echo "       (values set in $(modelbuild_dir)/builder_config.inc)" >&2
    fi
    echo "       Compiler files available in $src_dir:" >&2
-   ls -1 "$src_dir"/*.inc 2>/dev/null | grep -v '/compiler\.inc$' | sed 's|.*/|         |' >&2
+   for f in "$src_dir"/*.inc ; do
+      [ -e "$f" ] && [ "${f##*/}" != compiler.inc ] && echo "         ${f##*/}" >&2
+   done
    exit 1
 fi
 

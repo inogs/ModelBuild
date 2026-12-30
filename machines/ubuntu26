@@ -16,6 +16,7 @@ export NETCDFF_LIB=$LIBDIR
 export PNETCDF_INC=$LIBDIR/fortran/gfortran-mod-16   # pnetcdf.mod
 export PNETCDF_LIB=$LIBDIR
 
-export PETSC_DIR=$(readlink -f /usr/lib/petsc)       # default PETSc of Debian/Ubuntu
+PETSC_DIR=$(readlink -f /usr/lib/petsc)              # default PETSc of Debian/Ubuntu
+export PETSC_DIR
 export PETSC_INC=$PETSC_DIR/include
 export PETSC_LIB=$LIBDIR                             # libpetsc.so

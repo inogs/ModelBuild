@@ -2,6 +2,10 @@
 
 #      Edit sections 1,2,3,4 in order to configure compilation and linking.
 
+# This file is sourced by builder_ogstm_bfm.sh, which uses its variables; the
+# module file chosen in section 3 cannot be followed by shellcheck
+# shellcheck disable=SC2034,SC1090
+
 ###################################################################
 #  Section 1. Choose the *.inc file, with the definition of compiler flags, to be included in Makefile
 #

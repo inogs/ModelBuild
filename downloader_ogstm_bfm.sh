@@ -45,31 +45,29 @@ echo "DOWNLOAD_TARGET= $DOWNLOAD_TARGET"
 
 # ----------- BFM library ---------------------
 
-cd $DOWNLOAD_TARGET
+cd "$DOWNLOAD_TARGET" || exit 1
 
 # Requirement: to have an account on git server
 git clone git@github.com:CMCC-Foundation/BiogeochemicalFluxModel.git bfm
-cd bfm
+cd bfm || exit 1
 git checkout -b $BFM_RELEASE $BFM_RELEASE
 
-cd $DOWNLOAD_TARGET
+cd "$DOWNLOAD_TARGET" || exit 1
 git clone git@github.com:inogs/ogstm.git
-cd ogstm
+cd ogstm || exit 1
 git checkout -b $OGSTM_RELEASE $OGSTM_RELEASE
 
-cd $DOWNLOAD_TARGET
+cd "$DOWNLOAD_TARGET" || exit 1
 git clone git@github.com:BIOPTIMOD/Forward_Adjoint.git
-cd Forward_Adjoint
+cd Forward_Adjoint || exit 1
 git checkout -b $OASIM_RELEASE $OASIM_RELEASE
 
-cd $DOWNLOAD_TARGET
+cd "$DOWNLOAD_TARGET" || exit 1
 git clone git@github.com:BIOPTIMOD/OASIM_ATM.git OASIM
-cd OASIM
+cd OASIM || exit 1
 git checkout -b $OASIM_RELEASE $OASIM_RELEASE
 
-cd $DOWNLOAD_TARGET
+cd "$DOWNLOAD_TARGET" || exit 1
 git clone git@github.com:inogs/3dVarBio.git 3DVar
-cd 3DVar
+cd 3DVar || exit 1
 git checkout -b $VAR3D_RELEASE $VAR3D_RELEASE
-
-
